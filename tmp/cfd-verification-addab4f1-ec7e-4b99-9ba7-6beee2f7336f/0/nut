@@ -1,0 +1,42 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    location "0";
+    object nut;
+}
+// Solid Material: Aluminum 6061-T6 | Surface Roughness Ks = 1.500000e-5 m
+dimensions [0 2 -1 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    inlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    walls
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    geometry
+    {
+        type            nutkRoughWallFunction;
+        Ks              uniform 1.500000e-5;
+        Cs              uniform 0.5;
+        value           uniform 0;
+    }
+    frontAndBack
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+}

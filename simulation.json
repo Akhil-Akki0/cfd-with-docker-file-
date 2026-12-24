@@ -1,0 +1,31 @@
+{
+  "caseId": "4c67c6cd-03f3-4b9b-b4fc-08e975f7a88d",
+  "geometry": {
+    "name": "Cylinder",
+    "filename": "cylinder.stl",
+    "geometryType": "cylinder",
+    "caseId": "4c67c6cd-03f3-4b9b-b4fc-08e975f7a88d"
+  },
+  "config": {
+    "inletVelocity": 25,
+    "viscosity": 1.5e-5,
+    "fluidType": "air_20c",
+    "fluidDensity": 1.225,
+    "fluidTemperature": 293.15,
+    "meshResolution": "coarse",
+    "wheelRpm": 0,
+    "maxIterations": 100,
+    "domain": "compact",
+    "parallelMode": false,
+    "simulationMode": "aerodynamic_roughness",
+    "solidWallTemperature": 350,
+    "material": {
+      "presetId": "aluminum_6061_t6",
+      "name": "Aluminum 6061-T6",
+      "density": 2700,
+      "specificHeat": 896,
+      "thermalConductivity": 167,
+      "surfaceRoughness": 0.000015
+    }
+  }
+}

@@ -1,0 +1,72 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+application     simpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         10;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   50;
+purgeWrite      3;
+writeFormat     ascii;
+writePrecision  7;
+writeCompression off;
+runTimeModifiable true;
+
+functions
+{
+    forces
+    {
+        type            forces;
+        libs            ("libforces.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (geometry);
+        pName           p;
+        UName           U;
+        rho             rhoInf;
+        rhoInf          1.225;
+        CofG            (0 0 0);
+        origin          (0 0 0);
+        coordinateSystem
+        {
+            e1 (1 0 0);
+            e2 (0 1 0);
+            e3 (0 0 1);
+        }
+    }
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ("libforces.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (geometry);
+        pName           p;
+        UName           U;
+        rho             rhoInf;
+        rhoInf          1.225;
+        CofG            (0 0 0);
+        origin          (0 0 0);
+        coordinateSystem
+        {
+            e1 (1 0 0);
+            e2 (0 0 -1);
+            e3 (0 1 0);
+        }
+        liftDir         (0 1 0);
+        dragDir         (1 0 0);
+        pitchAxis       (0 0 1);
+        magUInf         25;
+        lRef            1.000;
+        Aref            1.000;
+    }
+}

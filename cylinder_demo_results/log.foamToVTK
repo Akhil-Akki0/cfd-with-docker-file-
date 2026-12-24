@@ -1,0 +1,44 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094f-20260618 OPENFOAM=2606 version=2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : foamToVTK -latestTime
+Date   : Dec 20 2026
+Time   : 16:41:10
+Host   : 0d18349b1b45
+PID    : 47881
+I/O    : uncollated
+Case   : /tmp/of_cases/d04e6714-01e4-450a-b867-606b99470a80
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Initial memory 126488 kB
+Create mesh for time = 300
+
+VTK mesh topology: 0.25 s, 136572 kB
+Time: 300
+    volScalar    : k nut omega p
+    volVector    : U
+    Internal  : "VTK/d04e6714-01e4-450a-b867-606b99470a80_300/internal.vtu"
+    Boundary  : "VTK/d04e6714-01e4-450a-b867-606b99470a80_300/boundary/inlet.vtp"
+    Boundary  : "VTK/d04e6714-01e4-450a-b867-606b99470a80_300/boundary/outlet.vtp"
+    Boundary  : "VTK/d04e6714-01e4-450a-b867-606b99470a80_300/boundary/walls.vtp"
+    Boundary  : "VTK/d04e6714-01e4-450a-b867-606b99470a80_300/boundary/frontAndBack.vtp"
+    Boundary  : "VTK/d04e6714-01e4-450a-b867-606b99470a80_300/boundary/geometry.vtp"
+Wrote in 0.39 s, 171656 kB
+
+End: 0.64 s, 173056 kB (peak)

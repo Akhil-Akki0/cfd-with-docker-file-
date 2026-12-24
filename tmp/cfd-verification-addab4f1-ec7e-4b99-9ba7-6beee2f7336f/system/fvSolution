@@ -1,0 +1,48 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+solvers
+{
+    p
+    {
+        solver GAMG;
+        tolerance 1e-06;
+        relTol 0.01;
+        smoother GaussSeidel;
+    }
+    p_rgh
+    {
+        solver GAMG;
+        tolerance 1e-06;
+        relTol 0.01;
+        smoother GaussSeidel;
+    }
+    "(U|k|omega|h)"
+    {
+        solver smoothSolver;
+        smoother GaussSeidel;
+        tolerance 1e-06;
+        relTol 0.01;
+    }
+}
+SIMPLE
+{
+    nNonOrthogonalCorrectors 2;
+    consistent yes;
+    residualControl
+    {
+        p 1e-4;
+        U 1e-4;
+    }
+}
+relaxationFactors
+{
+    fields { p 0.3; p_rgh 0.3; }
+    equations { U 0.7; k 0.7; omega 0.7; h 0.7; }
+}

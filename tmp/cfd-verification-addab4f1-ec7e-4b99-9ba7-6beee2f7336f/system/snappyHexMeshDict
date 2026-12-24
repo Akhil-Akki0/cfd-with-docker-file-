@@ -1,0 +1,116 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    geometry.stl
+    {
+        type triSurfaceMesh;
+        name geometry;
+    }
+};
+
+castellatedMeshControls
+{
+    maxLocalCells 1000000;
+    maxGlobalCells 4000000;
+    minRefinementCells 10;
+    nCellsBetweenLevels 3;
+    features
+    (
+        {
+            file "geometry.eMesh";
+            level 3;
+        }
+    );
+    refinementSurfaces
+    {
+        geometry
+        {
+            level (1 2);
+            // Curvature-based refinement
+            maxSurfaceAngle 150;
+        }
+    }
+    resolveFeatureAngle 150;
+    refinementRegions
+    {
+        // Wake refinement region
+        wakeRegion
+        {
+            mode inside;
+            levels ((1 1));
+            cells 5000;
+        }
+    }
+    locationInMesh (-1.000 -0.500 -0.500);
+    allowFreeStandingZoneFaces true;
+}
+
+mergeTolerance 1e-04;
+
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 30;
+    nRelaxIter 5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiFaceFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes true;
+    layers
+    {
+        "geometry.*"
+        {
+            nSurfaceLayers 12;
+        }
+    }
+    expansionRatio 1.2;
+    firstLayerThickness 1e-4;
+    minThickness 1e-5;
+    minMedialAxisAngle 90;
+    nSmoothSurfaceNormals 10;
+    nSmoothNormals 10;
+    featureAngle 60;
+    nGrow 2;
+    maxFaceThicknessRatio 0.1;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 1;
+    nRelaxIter 5;
+    maxThicknessToMedialRatio 1000;
+    nSmoothThickness 10;
+}
+
+meshQualityControls
+{
+    maxNonOrtho 70;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minVolRatio 0.01;
+    minTetQuality 1e-15;
+    minArea -1;
+    minTwist 0.02;
+    minTriangleTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.02;
+    nSmoothScale 4;
+    errorReduction 0.75;
+}

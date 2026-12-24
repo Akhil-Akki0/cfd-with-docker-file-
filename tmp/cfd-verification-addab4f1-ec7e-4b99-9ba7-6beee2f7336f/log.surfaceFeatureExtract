@@ -1,0 +1,76 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094f-20260618 OPENFOAM=2606 version=2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceFeatureExtract
+Date   : Dec 22 2026
+Time   : 15:15:58
+Host   : 162e00da2a6f
+PID    : 230
+I/O    : uncollated
+Case   : /case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+Note: Feature line extraction only valid on closed manifold surfaces
+
+Reading surfaceFeatureExtractDict
+
+Surfaces     : geometry.stl
+Output       : geometry
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 128 in 1 region(s)
+Vertices     : 66
+Bounding Box : (-0.5 -0.5 -0.5) (0.5 0.5 0.5)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+
+Initial Feature set:
+    points : 0
+    edges  : 64
+    of which
+        region edges   : 0
+        external edges : 64
+        internal edges : 0
+
+Final Feature set:
+    points : 64
+    of which
+        convex             : 0
+        concave            : 0
+        mixed              : 0
+        non-feature        : 64
+    edges  : 64
+    of which
+        external edges     : 64
+        internal edges     : 0
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/case/constant/extendedFeatureEdgeMesh/geometry.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/case/constant/triSurface/geometry.eMesh"
+ExecutionTime = 0 s  ClockTime = 0 s
+
+End
+
